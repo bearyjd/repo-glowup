@@ -11,6 +11,7 @@ GEN="$SCRIPT_DIR/gen_branding.py"
 RASTERIZE="$SCRIPT_DIR/rasterize.sh"
 
 PALETTES=(ocean ember violet forest slate crimson)
+STYLES=(tower centered)
 
 CAN_RASTERIZE=0
 if command -v rsvg-convert >/dev/null 2>&1 || command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1; then
@@ -122,6 +123,12 @@ run_case() {
 
 for palette in "${PALETTES[@]}"; do
     run_case "$palette" --name "selfcheck-$palette" --palette "$palette" \
+        --eyebrow "SELFCHECK" --tagline "self-check tagline" \
+        --subline "npm i selfcheck" --footnote "a . b . c"
+done
+
+for style in "${STYLES[@]}"; do
+    run_case "style-$style" --name "selfcheck-$style" --style "$style" \
         --eyebrow "SELFCHECK" --tagline "self-check tagline" \
         --subline "npm i selfcheck" --footnote "a . b . c"
 done

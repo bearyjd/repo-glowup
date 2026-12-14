@@ -26,10 +26,15 @@ class ConsumerContractTests(unittest.TestCase):
         self.assertIsNotNone(m, "PALETTES array not found in selfcheck.sh")
         self.assertEqual(set(m.group(1).split()), set(gb.PALETTES))
 
+    def test_selfcheck_covers_every_style(self):
+        m = re.search(r"^STYLES=\((.*?)\)", SELFCHECK, re.M)
+        self.assertIsNotNone(m, "STYLES array not found in selfcheck.sh")
+        self.assertEqual(set(m.group(1).split()), set(gb.STYLES))
+
     def test_skill_documents_every_config_key(self):
         m = re.search(r"Write `<CFG>/branding\.json` with keys(.*?)\(CLI flags", SKILL, re.S)
         self.assertIsNotNone(m, "step 3 keys sentence not found")
-        for k in (*gb.TEXT_KEYS, "palette", "ramp", "outdir"):
+        for k in (*gb.TEXT_KEYS, "palette", "style", "ramp", "outdir"):
             self.assertIn(f"`{k}`", m.group(1), k)
 
     def test_rasterize_sizes_match_generated_canvases(self):

@@ -68,6 +68,7 @@ Draft metadata:
 |---|---|
 | name | repo name |
 | ecosystem / palette | from `ecosystems.json` (or by vibe) |
+| style | `tower` (default: tower beside the text) or `centered` (tower above, text centered below) |
 | eyebrow | short uppercase mono, e.g. `TYPESCRIPT · EDGE RUNTIME` |
 | tagline | one sentence, ≤ ~43 chars (full size on the social card, which is narrower than the banner; shrinks up to ~72 chars, then an ellipsis) — condense the repo description |
 | subline | install/run line, ≤ ~42 chars (full size on the card; shrinks up to ~70 chars, then an ellipsis): `npm i X` / `pipx install X` / `cargo add X` / `go install …` / `docker pull ghcr.io/<owner>/<name>` / `bootc switch ghcr.io/<owner>/<name>:latest` (container/bootc OS images) |
@@ -81,6 +82,8 @@ Show the draft and let them edit — wording and palette are subjective; offer t
 presets via AskUserQuestion if unclear. Also settle here:
 
 - **Ecosystem** if step 1 found several.
+- **Style**: default `tower`; mention `centered` as an alternative layout only if the
+  user asks for something different or the result looks cramped for a short name.
 - **Topics**: KEEP existing ones and propose additions only; remove one only if the user
   asks. **Homepage**: keep an existing one unless the user confirms a change.
 - **Asset dir** (`ASSETS`): default `docs/assets`; reuse it without asking if it already
@@ -103,8 +106,8 @@ the **literal printed paths** below (never inside the user's repo):
 CFG=$(mktemp -d); PREVIEW=$(mktemp -d); DRYOUT=$(mktemp -d); echo "$CFG $PREVIEW $DRYOUT"
 ```
 
-Write `<CFG>/branding.json` with keys `name`, `palette`, `eyebrow`, `tagline`, `subline`,
-`footnote`, `ramp`, `outdir` (CLI flags override). Overwrite only glowup-owned files:
+Write `<CFG>/branding.json` with keys `name`, `palette`, `style`, `eyebrow`, `tagline`,
+`subline`, `footnote`, `ramp`, `outdir` (CLI flags override). Overwrite only glowup-owned files:
 `banner.svg`, `banner-light.svg`, `social-preview.*`. Then run, substituting paths
 (`OUT` = the step 2 `ASSETS` dir, or `<DRYOUT>` with `--dry-run`):
 

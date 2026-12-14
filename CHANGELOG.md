@@ -5,6 +5,19 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [0.3.0]
+
+### Added
+- `gen_branding.py`: `--style` flag (`tower` default, `centered`) selecting a layout
+  template — `tower` keeps the original left-tower/left-text layout byte-identical;
+  `centered` places the tower above center-anchored text. Both styles share the same
+  text-fit budget, so SKILL.md's tagline/subline character limits stay valid for either.
+- `SKILL.md`: step 2 asks about style only when the user wants something different or
+  the default looks cramped; step 3's `branding.json` key list now includes `style`.
+- Tests: golden snapshots for the `centered` style (basic, long-name, CJK/emoji cases)
+  and a contract test pinning `selfcheck.sh`'s `STYLES` array to `gen_branding.STYLES`.
+- `selfcheck.sh`: runs every style, not just every palette.
+
 ### Changed
 - `gen_branding.py`: social-card text geometry hoisted into named constants, with a
   `social_text_limits()` helper; a test now checks SKILL.md's tagline/subline limits

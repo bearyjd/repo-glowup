@@ -113,7 +113,8 @@ no automated signal after a skill edit besides a human re-running the dry run.
 
 Ordered the same way as the top-5: cheap/no-new-deps first, genuine differentiators next.
 
-1. **Multiple card layout templates** (`--style`) — competitors differentiate mainly on
+1. **Multiple card layout templates** (`--style`) — ✅ DONE (2026-12-13, v0.3.0):
+   `--style tower` (default) / `--style centered`. Competitors differentiate mainly on
    visual variety (several layouts), not palette count. `gen_branding.py`'s SVG build is
    already parameterized per-palette; add layout variants (e.g. centered-logo,
    left-aligned text) behind a flag, keeping the same text-box width across styles so
