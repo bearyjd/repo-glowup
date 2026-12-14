@@ -98,14 +98,52 @@ no automated signal after a skill edit besides a human re-running the dry run.
 - **Golden-output snapshot tests** — ✅ DONE: `skills/repo-glowup/scripts/tests/test_golden_snapshots.py` + `tests/golden/` (regenerate with `GLOWUP_UPDATE_GOLDEN=1`). Original note: byte-diff each palette's generated SVG against a
   committed snapshot to catch unintended visual drift from refactors (more valuable
   once the generator has more than one contributor).
-- **`SKILL.md` frontmatter lint** — a tiny script asserting required YAML keys
-  (`name`, `description`, `allowed-tools`) exist and `allowed-tools` only lists real
-  tool names, so a malformed edit fails fast instead of silently breaking on load.
+- **`SKILL.md` frontmatter lint** — ✅ DONE: `skills/repo-glowup/scripts/tests/test_skill_frontmatter.py`
+  (required keys, `allowed-tools` whitelist, `${CLAUDE_PLUGIN_ROOT}` path existence,
+  plus content-regression checks on specific step wording). This entry previously said
+  "not done" — stale; corrected 2026-12-13.
 - **`CHANGELOG.md` + version-bump convention** tied to `.claude-plugin/plugin.json`'s
-  `version` field (currently `0.1.0`, no history of bumps yet).
+  `version` field — ✅ exists (`CHANGELOG.md` follows Keep a Changelog; plugin at 0.2.2
+  with an `[Unreleased]` section in active use).
 - **Refactor `rasterize.sh`'s Pillow re-encode into a small tested Python module** if
   it grows more logic — currently it's a 4-line inline `python3 -` heredoc, too small
   to warrant extraction today.
+
+## Round 2 — 2026-12-13 (vs. standalone web alternatives: Socialify, repocard, snapt, octocanvas)
+
+Ordered the same way as the top-5: cheap/no-new-deps first, genuine differentiators next.
+
+1. **Multiple card layout templates** (`--style`) — competitors differentiate mainly on
+   visual variety (several layouts), not palette count. `gen_branding.py`'s SVG build is
+   already parameterized per-palette; add 2–3 layout variants (centered-logo,
+   left-aligned text, stat-strip) behind a flag. Low effort, stdlib-only, testable the
+   same way as palettes (golden snapshots per style × palette).
+2. **Live repo stats on banner/card** (stars, forks, latest release tag) via
+   `gh repo view --json stargazerCount,forkCount` / `gh release list`. Every major
+   alternative (Socialify, snapt, octocanvas) shows this; `repo-glowup` currently
+   doesn't. Needs graceful degradation when `gh` has no auth, no releases, or the repo
+   has no remote (the existing no-remote detection path in `SKILL.md` step 1 already
+   covers that case for naming — stats should just be omitted there, not error).
+3. **Batch/org mode** — run across every repo in an org with one shared convention, in
+   one invocation. This is the actual structural differentiator: a standalone web tool
+   has no local git context and no `gh` CLI, so it can't do this at all. Higher effort
+   (needs a loop + per-repo dry-run summary before any writes), but it's the feature
+   that justifies "agent skill" over "web generator" rather than chasing visual parity.
+4. **Idempotent re-run diff beyond the README hero** — the hero block already has
+   idempotent markers (`<!-- glowup:hero start/end -->`); badges and About topics are
+   currently re-merged by prompt logic each run with no stored baseline. Store the
+   last-applied `branding.json` (hash + content) next to the asset dir so a re-run can
+   report "only the palette changed" instead of re-deriving everything from scratch.
+5. **`.glowup.json` config file** — persist palette/emphasis/badge choices per repo so
+   a re-run after a stack change doesn't re-ask the same questions. Must stay opt-in:
+   step 2's human-gated wording confirmation (see Structural boundaries below) should
+   still fire on first run or when the stored answer looks stale, not be silently
+   bypassed.
+6. **GitHub Action to refresh the social-preview card on release** — step 7 (initial
+   upload) stays permanently manual (no GitHub API for it — see below), but
+   *regenerating and re-uploading on tag push* via `gh api` in CI is a narrower,
+   automatable slice of that same gap, since `gh api` for repo social-preview updates
+   does exist even though the skill doesn't currently drive it.
 
 ## Structural boundaries (cannot be automated away)
 
