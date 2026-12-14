@@ -6,3 +6,6 @@ branding.json
 
 # Agent runtime/session state (not project source)
 .omc/
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
