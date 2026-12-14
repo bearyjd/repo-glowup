@@ -115,9 +115,14 @@ Ordered the same way as the top-5: cheap/no-new-deps first, genuine differentiat
 
 1. **Multiple card layout templates** (`--style`) — competitors differentiate mainly on
    visual variety (several layouts), not palette count. `gen_branding.py`'s SVG build is
-   already parameterized per-palette; add 2–3 layout variants (centered-logo,
-   left-aligned text, stat-strip) behind a flag. Low effort, stdlib-only, testable the
-   same way as palettes (golden snapshots per style × palette).
+   already parameterized per-palette; add layout variants (e.g. centered-logo,
+   left-aligned text) behind a flag, keeping the same text-box width across styles so
+   SKILL.md's tagline/subline character limits (derived from `social_text_limits()`)
+   stay valid for every style. Dropped a stat-strip variant from this item: it needs
+   item 2 (live stats), and a static SVG/PNG baked into the repo goes stale the moment
+   star/fork counts change — the README's shields.io badges already cover that live.
+   Low effort, stdlib-only, testable the same way as palettes (golden snapshots per
+   style × palette).
 2. **Live repo stats on banner/card** (stars, forks, latest release tag) via
    `gh repo view --json stargazerCount,forkCount` / `gh release list`. Every major
    alternative (Socialify, snapt, octocanvas) shows this; `repo-glowup` currently
@@ -139,11 +144,11 @@ Ordered the same way as the top-5: cheap/no-new-deps first, genuine differentiat
    step 2's human-gated wording confirmation (see Structural boundaries below) should
    still fire on first run or when the stored answer looks stale, not be silently
    bypassed.
-6. **GitHub Action to refresh the social-preview card on release** — step 7 (initial
-   upload) stays permanently manual (no GitHub API for it — see below), but
-   *regenerating and re-uploading on tag push* via `gh api` in CI is a narrower,
-   automatable slice of that same gap, since `gh api` for repo social-preview updates
-   does exist even though the skill doesn't currently drive it.
+6. ~~GitHub Action to refresh the social-preview card on release~~ — **dropped**: there
+   is no REST or GraphQL mutation for the social-preview image (GraphQL's
+   `openGraphImageUrl` is read-only; the upload is a Settings-page-only action). This
+   item wrongly assumed a `gh api` path existed. It doesn't — see Structural boundaries
+   below, which this entry originally contradicted.
 
 ## Structural boundaries (cannot be automated away)
 
