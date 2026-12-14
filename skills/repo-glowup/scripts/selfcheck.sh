@@ -140,7 +140,7 @@ run_case hostile --name "Q\"uo'te & <b> café 🚀 $LONG" \
 run_case short-hex-ramp --name ramp-check --ramp "#111,#222,#333,#444,#555,#666"
 
 CFG="$WORKDIR/branding.json"
-printf '%s' '{"name": 42, "tagline": "from \"config\"", "subline": 7, "palette": "violet", "ramp": ["#111", "#222", "#333", "#444", "#555", "#666"]}' > "$CFG"
+printf '%s' '{"name": 42, "tagline": "from \"config\"", "subline": 7, "palette": "violet", "style": "centered", "ramp": ["#111", "#222", "#333", "#444", "#555", "#666"]}' > "$CFG"
 run_case config --config "$CFG"
 
 exit "$OVERALL_STATUS"

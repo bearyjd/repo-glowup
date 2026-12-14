@@ -82,8 +82,9 @@ Show the draft and let them edit — wording and palette are subjective; offer t
 presets via AskUserQuestion if unclear. Also settle here:
 
 - **Ecosystem** if step 1 found several.
-- **Style**: default `tower`; mention `centered` as an alternative layout only if the
-  user asks for something different or the result looks cramped for a short name.
+- **Style**: default `tower` (tower beside the text); mention `centered` (tower above,
+  text centered below) only if the user asks for a different look. Both styles share
+  the same text-size budget — `centered` is a layout preference, not more room for text.
 - **Topics**: KEEP existing ones and propose additions only; remove one only if the user
   asks. **Homepage**: keep an existing one unless the user confirms a change.
 - **Asset dir** (`ASSETS`): default `docs/assets`; reuse it without asking if it already

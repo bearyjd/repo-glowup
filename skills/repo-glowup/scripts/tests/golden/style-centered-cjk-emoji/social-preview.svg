@@ -8,27 +8,27 @@
   <g>
     <rect width="1280" height="640" fill="url(#bg)"/>
     <rect width="1280" height="640" fill="url(#dots)"/>
-    <circle cx="640" cy="100" r="576" fill="url(#glowA)"/>
-    <circle cx="640" cy="55" r="288" fill="url(#glowB)"/>
-    <polygon points="530,250 640,295 640,317 530,272" fill="#0E3B33"/>
-    <polygon points="750,250 640,295 640,317 750,272" fill="#0A2924"/>
-    <polygon points="640,205 750,250 640,295 530,250" fill="#395E58"/>
-    <polygon points="530,220 640,265 640,287 530,242" fill="#115E4D"/>
-    <polygon points="750,220 640,265 640,287 750,242" fill="#0C4236"/>
-    <polygon points="640,175 750,220 640,265 530,220" fill="#3C7B6D"/>
-    <polygon points="530,190 640,235 640,257 530,212" fill="#178F6B"/>
-    <polygon points="750,190 640,235 640,257 750,212" fill="#10644B"/>
-    <polygon points="640,145 750,190 640,235 530,190" fill="#41A386"/>
-    <polygon points="530,160 640,205 640,227 530,182" fill="#20B886"/>
-    <polygon points="750,160 640,205 640,227 750,182" fill="#16815E"/>
-    <polygon points="640,115 750,160 640,205 530,160" fill="#48C59C"/>
-    <polygon points="530,130 640,175 640,197 530,152" fill="#3FD49E"/>
-    <polygon points="750,130 640,175 640,197 750,152" fill="#2C946F"/>
-    <polygon points="640,85 750,130 640,175 530,130" fill="#62DCAF"/>
-    <polygon points="530,100 640,145 640,167 530,122" fill="#A3E635"/>
-    <polygon points="750,100 640,145 640,167 750,122" fill="#72A125"/>
-    <polygon points="640,55 750,100 640,145 530,100" fill="#B4EA59"/>
-    <polygon points="640,55 750,100 640,145 530,100" fill="none" stroke="#C3EF7C" stroke-width="2" opacity="0.9"/>
+    <circle cx="640" cy="60" r="576" fill="url(#glowA)"/>
+    <circle cx="640" cy="54" r="288" fill="url(#glowB)"/>
+    <polygon points="550,210 640,246 640,264 550,228" fill="#0E3B33"/>
+    <polygon points="730,210 640,246 640,264 730,228" fill="#0A2924"/>
+    <polygon points="640,174 730,210 640,246 550,210" fill="#395E58"/>
+    <polygon points="550,186 640,222 640,240 550,204" fill="#115E4D"/>
+    <polygon points="730,186 640,222 640,240 730,204" fill="#0C4236"/>
+    <polygon points="640,150 730,186 640,222 550,186" fill="#3C7B6D"/>
+    <polygon points="550,162 640,198 640,216 550,180" fill="#178F6B"/>
+    <polygon points="730,162 640,198 640,216 730,180" fill="#10644B"/>
+    <polygon points="640,126 730,162 640,198 550,162" fill="#41A386"/>
+    <polygon points="550,138 640,174 640,192 550,156" fill="#20B886"/>
+    <polygon points="730,138 640,174 640,192 730,156" fill="#16815E"/>
+    <polygon points="640,102 730,138 640,174 550,138" fill="#48C59C"/>
+    <polygon points="550,114 640,150 640,168 550,132" fill="#3FD49E"/>
+    <polygon points="730,114 640,150 640,168 730,132" fill="#2C946F"/>
+    <polygon points="640,78 730,114 640,150 550,114" fill="#62DCAF"/>
+    <polygon points="550,90 640,126 640,144 550,108" fill="#A3E635"/>
+    <polygon points="730,90 640,126 640,144 730,108" fill="#72A125"/>
+    <polygon points="640,54 730,90 640,126 550,90" fill="#B4EA59"/>
+    <polygon points="640,54 730,90 640,126 550,90" fill="none" stroke="#C3EF7C" stroke-width="2" opacity="0.9"/>
   <text x="640" y="374" text-anchor="middle" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="24" letter-spacing="6" fill="#79D4B6">テスト · EMOJI</text>
   <text x="640" y="464" text-anchor="middle" font-family="Cantarell, 'Segoe UI', 'Noto Sans', sans-serif" font-weight="800" font-size="61" fill="#F4F7FF">日本語リポジトリ 🚀</text>
   <text x="640" y="520" text-anchor="middle" font-family="Cantarell, 'Segoe UI', 'Noto Sans', sans-serif" font-size="30" fill="#AEB9D6">絵文字とCJKの幅テスト 🎉</text>

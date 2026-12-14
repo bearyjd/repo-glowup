@@ -237,7 +237,7 @@ def build(kind: str, theme: str, cfg: dict, ramp: list[str], style: str = "tower
                                SOCIAL_FIELDS["subline"][1])
         fs, footnote = fit_text(cfg["footnote"], 22, avail)
         if centered:
-            g = Geo(cx=640, w=110, h=45, t=22, gap=8, bottom_cy=250)
+            g = Geo(cx=640, w=90, h=36, t=18, gap=6, bottom_cy=210)
             cx = g.cx
             body = (
                 f'  <text x="{cx}" y="374" text-anchor="middle" font-family="{MONO}" '
@@ -276,16 +276,16 @@ def build(kind: str, theme: str, cfg: dict, ramp: list[str], style: str = "tower
         es, eyebrow = fit_text(cfg["eyebrow"], 20, avail, 0.62, 0.25)
         ss, subline = fit_text(cfg["subline"], 22, avail, 0.62)
         if centered:
-            g = Geo(cx=640, w=42, h=20, t=10, gap=4, bottom_cy=106)
+            g = Geo(cx=640, w=36, h=16, t=8, gap=4, bottom_cy=90)
             cx = g.cx
             body = (
-                f'  <text x="{cx}" y="160" text-anchor="middle" font-family="{MONO}" '
+                f'  <text x="{cx}" y="170" text-anchor="middle" font-family="{MONO}" '
                 f'font-size="{es:g}" letter-spacing="{es/4:g}" fill="{c_eye}">{eyebrow}</text>\n'
-                f'  <text x="{cx}" y="238" text-anchor="middle" font-family="{FONT}" '
+                f'  <text x="{cx}" y="244" text-anchor="middle" font-family="{FONT}" '
                 f'font-weight="800" font-size="{ws:.0f}" fill="{c_word}">{name}</text>\n'
-                f'  <text x="{cx}" y="284" text-anchor="middle" font-family="{FONT}" '
+                f'  <text x="{cx}" y="288" text-anchor="middle" font-family="{FONT}" '
                 f'font-size="{ts:.0f}" fill="{c_tag}">{tagline}</text>\n'
-                f'  <text x="{cx}" y="322" text-anchor="middle" font-family="{MONO}" '
+                f'  <text x="{cx}" y="324" text-anchor="middle" font-family="{MONO}" '
                 f'font-size="{ss:.0f}" fill="{c_sub}">{subline}</text>\n'
             )
         else:
@@ -391,7 +391,7 @@ def main() -> None:
         if not ramp:
             p.error(f"unknown palette {cfg['palette']!r}; choices: {', '.join(PALETTES)}")
 
-    style = str(cfg.get("style") or "tower")
+    style = str(cfg.get("style")) if cfg.get("style") is not None else "tower"
     if style not in STYLES:
         p.error(f"unknown style {style!r}; choices: {', '.join(STYLES)}")
 

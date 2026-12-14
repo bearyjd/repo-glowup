@@ -49,6 +49,7 @@ CASES["long-name-escaped-text"] = [
     "--tagline", "Fish & Chips <b>\"quoted\"</b>",
     "--palette", "slate",
 ]
+CASES["style-tower-explicit"] = [*BASE_TEXT, "--palette", "ocean", "--style", "tower"]
 CASES["style-centered-basic"] = [*BASE_TEXT, "--palette", "ocean", "--style", "centered"]
 CASES["style-centered-long-name"] = [
     "--name", "A-very-long-repository-name-that-must-shrink-or-truncate-to-fit",
@@ -80,11 +81,11 @@ class GoldenSnapshotTests(unittest.TestCase):
                          {c for c in CASES if c.startswith("palette-")})
 
     def test_every_style_has_a_snapshot_case(self):
+        # explicit --style only: an implicit default is not "coverage" of that default.
         sys.path.insert(0, str(SCRIPTS_DIR))
         import gen_branding as gb
         covered = {args[args.index("--style") + 1] for args in CASES.values()
                    if "--style" in args}
-        covered.add("tower")  # every palette-* case uses the implicit default style
         self.assertEqual(set(gb.STYLES), covered)
 
     def test_no_orphaned_snapshot_dirs(self):
