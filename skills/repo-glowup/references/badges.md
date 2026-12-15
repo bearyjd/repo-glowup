@@ -10,7 +10,14 @@ workflow filename, and package name. Wrap status/license/registry badges in link
 [![License](https://img.shields.io/github/license/OWNER/REPO?style=for-the-badge)](LICENSE)
 ![Release](https://img.shields.io/github/v/release/OWNER/REPO?style=for-the-badge)
 ![Last commit](https://img.shields.io/github/last-commit/OWNER/REPO?style=for-the-badge)
+![Stars](https://img.shields.io/github/stars/OWNER/REPO?style=for-the-badge)
+![Forks](https://img.shields.io/github/forks/OWNER/REPO?style=for-the-badge)
 ```
+
+Stars/forks are optional chips (most repos don't want them front and center) — offer
+them only if the user asks for live repo stats; they're the live, self-refreshing
+alternative to baking a star count into a generated banner/card image, which would go
+stale the moment it changed.
 
 > `github/*` dynamic badges do not render for **private** repos (shields.io cannot read
 > them). For private repos use only static `badge/…` chips and registry badges.

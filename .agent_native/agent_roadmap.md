@@ -124,27 +124,32 @@ Ordered the same way as the top-5: cheap/no-new-deps first, genuine differentiat
    Dropped a stat-strip variant from this item entirely: it needs item 2 (live stats),
    and a static SVG/PNG baked into the repo goes stale the moment star/fork counts
    change — the README's shields.io badges already cover that live.
-2. **Live repo stats on banner/card** (stars, forks, latest release tag) via
-   `gh repo view --json stargazerCount,forkCount` / `gh release list`. Every major
-   alternative (Socialify, snapt, octocanvas) shows this; `repo-glowup` currently
-   doesn't. Needs graceful degradation when `gh` has no auth, no releases, or the repo
-   has no remote (the existing no-remote detection path in `SKILL.md` step 1 already
-   covers that case for naming — stats should just be omitted there, not error).
+2. ~~Live repo stats baked into the banner/card~~ — **reframed, not dropped
+   (2026-12-14)**: this had the same staleness flaw the stat-strip variant was cut for
+   in item 1 — a committed SVG/PNG, or a social card that only updates on manual
+   re-upload, goes stale the moment star/fork counts change. `references/badges.md`
+   already has a `Release` row but no stars/forks rows; the live-no-staleness version
+   of this idea is just adding `github/stars/OWNER/REPO` and `github/forks/OWNER/REPO`
+   badge rows there (shields.io badges refresh themselves). Small docs-only change —
+   see item 2 in the docs PR, not a `gen_branding.py`/`gh` feature.
 3. **Batch/org mode** — run across every repo in an org with one shared convention, in
    one invocation. This is the actual structural differentiator: a standalone web tool
    has no local git context and no `gh` CLI, so it can't do this at all. Higher effort
    (needs a loop + per-repo dry-run summary before any writes), but it's the feature
    that justifies "agent skill" over "web generator" rather than chasing visual parity.
-4. **Idempotent re-run diff beyond the README hero** — the hero block already has
-   idempotent markers (`<!-- glowup:hero start/end -->`); badges and About topics are
-   currently re-merged by prompt logic each run with no stored baseline. Store the
-   last-applied `branding.json` (hash + content) next to the asset dir so a re-run can
-   report "only the palette changed" instead of re-deriving everything from scratch.
-5. **`.glowup.json` config file** — persist palette/emphasis/badge choices per repo so
-   a re-run after a stack change doesn't re-ask the same questions. Must stay opt-in:
-   step 2's human-gated wording confirmation (see Structural boundaries below) should
-   still fire on first run or when the stored answer looks stale, not be silently
-   bypassed.
+4. **Persisted glowup state in the target repo** (2026-12-14: merged former items 4 and
+   5 — they were one design, not two). The idea: store the last-applied
+   `branding.json` (and palette/style/emphasis choices) in the target repo so a re-run
+   can diff against it and skip re-asking settled questions. **This reverses a
+   deliberate 0.2.0 decision**: the 0.2.0 changelog entry says "`branding.json` is
+   written to a temp dir," and this repo's own `.gitignore` excludes `branding.json` —
+   i.e. the project currently treats glowup config as deliberately *not* persisted into
+   the repo it's run against. Needs the user's call before any implementation: do they
+   want glowup to commit its own state file into repos it's run on, or keep every run
+   stateless (today's behavior) and accept the re-ask cost? Step 2's human-gated
+   wording confirmation (see Structural boundaries below) would need to still fire on
+   first run or a stale stored answer either way — this must stay opt-in, never a
+   silent bypass.
 6. ~~GitHub Action to refresh the social-preview card on release~~ — **dropped**: there
    is no REST or GraphQL mutation for the social-preview image (GraphQL's
    `openGraphImageUrl` is read-only; the upload is a Settings-page-only action). This
