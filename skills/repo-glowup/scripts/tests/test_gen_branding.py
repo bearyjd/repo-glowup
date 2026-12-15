@@ -374,6 +374,31 @@ class CliTests(unittest.TestCase):
                 self.assertEqual(r.returncode, 2)
                 self.assertNotIn("Traceback", r.stderr)
 
+    def test_style_via_config_generates(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfgp = Path(d) / "c.json"
+            cfgp.write_text(json.dumps({"name": "X", "outdir": d, "style": "centered"}))
+            r = run_cli("--config", str(cfgp))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn('text-anchor="middle"', (Path(d) / "banner.svg").read_text())
+
+    def test_bad_style_exits_2_without_traceback(self):
+        for style in ("", "nope", ["centered"], 5):
+            with self.subTest(style=style), tempfile.TemporaryDirectory() as d:
+                cfgp = Path(d) / "c.json"
+                cfgp.write_text(json.dumps({"name": "X", "outdir": d, "style": style}))
+                r = run_cli("--config", str(cfgp))
+                self.assertEqual(r.returncode, 2)
+                self.assertNotIn("Traceback", r.stderr)
+
+    def test_null_style_falls_back_to_tower(self):
+        with tempfile.TemporaryDirectory() as d:
+            cfgp = Path(d) / "c.json"
+            cfgp.write_text(json.dumps({"name": "X", "outdir": d, "style": None}))
+            r = run_cli("--config", str(cfgp))
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertNotIn('text-anchor="middle"', (Path(d) / "banner.svg").read_text())
+
     def test_quoted_tagline_cli_parses(self):
         with tempfile.TemporaryDirectory() as d:
             r = run_cli("--name", "X", "--tagline", 'The "fast" thing', "--outdir", d)

@@ -45,7 +45,7 @@ class SkillFrontmatterTest(unittest.TestCase):
         m = re.search(r"Write `<CFG>/branding\.json` with keys(.*?)\(CLI flags", self.text, re.S)
         if m is None:
             self.fail("step 3 keys sentence not found")
-        for k in ("name", "palette", "eyebrow", "tagline", "subline", "footnote",
+        for k in ("name", "palette", "style", "eyebrow", "tagline", "subline", "footnote",
                   "ramp", "outdir"):
             self.assertIn(f"`{k}`", m.group(1), k)
 

@@ -11,8 +11,8 @@ bright crown — generic enough for any project, evocative for layered systems
 (container images, build pipelines, package stacks).
 
 Usage:
-  gen_branding.py --name NAME [--palette ocean] [--eyebrow ...] [--tagline ...]
-                  [--subline ...] [--footnote ...] [--outdir docs/assets]
+  gen_branding.py --name NAME [--palette ocean] [--style tower] [--eyebrow ...]
+                  [--tagline ...] [--subline ...] [--footnote ...] [--outdir docs/assets]
   gen_branding.py --config branding.json     # same keys as the flags
 
 CLI flags override values from --config.
@@ -35,6 +35,12 @@ PALETTES: dict[str, list[str]] = {
     "slate":   ["#1E2430", "#2A3340", "#3A4658", "#4E5B72", "#6E7C96", "#E2E8F0"],
     "crimson": ["#3A0F1C", "#5E1730", "#8A2347", "#C03060", "#E85C86", "#FBBF24"],
 }
+
+# --- layout styles: "tower" is the original left-tower/left-text layout (default,
+# byte-identical to pre-style output). "centered" keeps the same text-size/avail-width
+# budget (so SKILL.md's social-card char limits stay valid for every style) but
+# centers the tower above the text instead of beside it.
+STYLES: tuple[str, ...] = ("tower", "centered")
 
 FONT = "Cantarell, 'Segoe UI', 'Noto Sans', sans-serif"
 MONO = "'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace"
@@ -198,10 +204,11 @@ def _tower(g: Geo, ramp: list[str]) -> str:
     return out
 
 
-def build(kind: str, theme: str, cfg: dict, ramp: list[str]) -> str:
+def build(kind: str, theme: str, cfg: dict, ramp: list[str], style: str = "tower") -> str:
     accent = ramp[3]
     crown = ramp[5]
     cfg = coerce_text(cfg)
+    centered = style == "centered"
 
     if theme == "dark":
         bg0, bg1, bg2 = "#0E1426", "#0A0E1C", "#070910"
@@ -218,7 +225,8 @@ def build(kind: str, theme: str, cfg: dict, ramp: list[str]) -> str:
 
     if kind == "social":
         W, H, rx = 1280, 640, 0
-        g = Geo(cx=352, w=165, h=82, t=40, gap=16, bottom_cy=476)
+        # avail is a text-fit budget, not a literal pixel span, so "centered" reuses it
+        # unchanged -- that's what keeps SKILL.md's social-card char limits style-agnostic.
         tx = SOCIAL_TX
         avail = CARD_RIGHT - tx
         ws, name = fit_text(cfg["name"], 84, avail)
@@ -228,39 +236,70 @@ def build(kind: str, theme: str, cfg: dict, ramp: list[str]) -> str:
         ss, subline = fit_text(cfg["subline"], SOCIAL_FIELDS["subline"][0], avail,
                                SOCIAL_FIELDS["subline"][1])
         fs, footnote = fit_text(cfg["footnote"], 22, avail)
-        body = (
-            f'  <text x="{tx}" y="236" font-family="{MONO}" font-size="{es:g}" '
-            f'letter-spacing="{es/4:g}" fill="{c_eye}">{eyebrow}</text>\n'
-            f'  <text x="{tx}" y="322" font-family="{FONT}" font-weight="800" '
-            f'font-size="{ws:.0f}" fill="{c_word}">{name}</text>\n'
-            f'  <text x="{tx}" y="374" font-family="{FONT}" font-size="{ts:.0f}" '
-            f'fill="{c_tag}">{tagline}</text>\n'
-            f'  <rect x="{tx}" y="402" width="{avail}" height="2" rx="1" '
-            f'fill="{c_div}" opacity="0.40"/>\n'
-            f'  <text x="{tx}" y="446" font-family="{MONO}" font-size="{ss:.0f}" '
-            f'fill="{c_sub}">{subline}</text>\n'
-            f'  <text x="{tx}" y="486" font-family="{FONT}" font-size="{fs:.0f}" '
-            f'fill="{c_foot}">{footnote}</text>\n'
-        )
+        if centered:
+            g = Geo(cx=640, w=90, h=36, t=18, gap=6, bottom_cy=210)
+            cx = g.cx
+            body = (
+                f'  <text x="{cx}" y="374" text-anchor="middle" font-family="{MONO}" '
+                f'font-size="{es:g}" letter-spacing="{es/4:g}" fill="{c_eye}">{eyebrow}</text>\n'
+                f'  <text x="{cx}" y="464" text-anchor="middle" font-family="{FONT}" '
+                f'font-weight="800" font-size="{ws:.0f}" fill="{c_word}">{name}</text>\n'
+                f'  <text x="{cx}" y="520" text-anchor="middle" font-family="{FONT}" '
+                f'font-size="{ts:.0f}" fill="{c_tag}">{tagline}</text>\n'
+                f'  <text x="{cx}" y="566" text-anchor="middle" font-family="{MONO}" '
+                f'font-size="{ss:.0f}" fill="{c_sub}">{subline}</text>\n'
+                f'  <text x="{cx}" y="606" text-anchor="middle" font-family="{FONT}" '
+                f'font-size="{fs:.0f}" fill="{c_foot}">{footnote}</text>\n'
+            )
+        else:
+            g = Geo(cx=352, w=165, h=82, t=40, gap=16, bottom_cy=476)
+            body = (
+                f'  <text x="{tx}" y="236" font-family="{MONO}" font-size="{es:g}" '
+                f'letter-spacing="{es/4:g}" fill="{c_eye}">{eyebrow}</text>\n'
+                f'  <text x="{tx}" y="322" font-family="{FONT}" font-weight="800" '
+                f'font-size="{ws:.0f}" fill="{c_word}">{name}</text>\n'
+                f'  <text x="{tx}" y="374" font-family="{FONT}" font-size="{ts:.0f}" '
+                f'fill="{c_tag}">{tagline}</text>\n'
+                f'  <rect x="{tx}" y="402" width="{avail}" height="2" rx="1" '
+                f'fill="{c_div}" opacity="0.40"/>\n'
+                f'  <text x="{tx}" y="446" font-family="{MONO}" font-size="{ss:.0f}" '
+                f'fill="{c_sub}">{subline}</text>\n'
+                f'  <text x="{tx}" y="486" font-family="{FONT}" font-size="{fs:.0f}" '
+                f'fill="{c_foot}">{footnote}</text>\n'
+            )
     else:  # banner
         W, H, rx = 1280, 340, 24
-        g = Geo(cx=150, w=70, h=35, t=18, gap=8, bottom_cy=250)
         tx = 300
         avail = CARD_RIGHT - tx
         ws, name = fit_text(cfg["name"], 78, avail)
         ts, tagline = fit_text(cfg["tagline"], 27, avail, 0.50)
         es, eyebrow = fit_text(cfg["eyebrow"], 20, avail, 0.62, 0.25)
         ss, subline = fit_text(cfg["subline"], 22, avail, 0.62)
-        body = (
-            f'  <text x="{tx}" y="128" font-family="{MONO}" font-size="{es:g}" '
-            f'letter-spacing="{es/4:g}" fill="{c_eye}">{eyebrow}</text>\n'
-            f'  <text x="{tx}" y="206" font-family="{FONT}" font-weight="800" '
-            f'font-size="{ws:.0f}" fill="{c_word}">{name}</text>\n'
-            f'  <text x="{tx}" y="252" font-family="{FONT}" font-size="{ts:.0f}" '
-            f'fill="{c_tag}">{tagline}</text>\n'
-            f'  <text x="{tx}" y="290" font-family="{MONO}" font-size="{ss:.0f}" '
-            f'fill="{c_sub}">{subline}</text>\n'
-        )
+        if centered:
+            g = Geo(cx=640, w=36, h=16, t=8, gap=4, bottom_cy=90)
+            cx = g.cx
+            body = (
+                f'  <text x="{cx}" y="170" text-anchor="middle" font-family="{MONO}" '
+                f'font-size="{es:g}" letter-spacing="{es/4:g}" fill="{c_eye}">{eyebrow}</text>\n'
+                f'  <text x="{cx}" y="244" text-anchor="middle" font-family="{FONT}" '
+                f'font-weight="800" font-size="{ws:.0f}" fill="{c_word}">{name}</text>\n'
+                f'  <text x="{cx}" y="288" text-anchor="middle" font-family="{FONT}" '
+                f'font-size="{ts:.0f}" fill="{c_tag}">{tagline}</text>\n'
+                f'  <text x="{cx}" y="324" text-anchor="middle" font-family="{MONO}" '
+                f'font-size="{ss:.0f}" fill="{c_sub}">{subline}</text>\n'
+            )
+        else:
+            g = Geo(cx=150, w=70, h=35, t=18, gap=8, bottom_cy=250)
+            body = (
+                f'  <text x="{tx}" y="128" font-family="{MONO}" font-size="{es:g}" '
+                f'letter-spacing="{es/4:g}" fill="{c_eye}">{eyebrow}</text>\n'
+                f'  <text x="{tx}" y="206" font-family="{FONT}" font-weight="800" '
+                f'font-size="{ws:.0f}" fill="{c_word}">{name}</text>\n'
+                f'  <text x="{tx}" y="252" font-family="{FONT}" font-size="{ts:.0f}" '
+                f'fill="{c_tag}">{tagline}</text>\n'
+                f'  <text x="{tx}" y="290" font-family="{MONO}" font-size="{ss:.0f}" '
+                f'fill="{c_sub}">{subline}</text>\n'
+            )
 
     # background depth: glows (dark) or a grounding shadow (light)
     if theme == "dark":
@@ -324,14 +363,16 @@ def main() -> None:
                    help=f"one of: {', '.join(PALETTES)} (or pass 6 hex via --ramp)")
     p.add_argument("--ramp", default=None,
                    help="comma-separated 6 hex colours bottom->top (overrides --palette)")
+    p.add_argument("--style", default=None, help=f"one of: {', '.join(STYLES)}")
     p.add_argument("--outdir", default=None)
     args = p.parse_args()
 
-    cfg: dict = {"palette": "ocean", "outdir": "docs/assets"}
+    cfg: dict = {"palette": "ocean", "outdir": "docs/assets", "style": "tower"}
     if args.config:
         with open(args.config, encoding="utf-8") as f:
             cfg.update(json.load(f))
-    for k in ("name", "eyebrow", "tagline", "subline", "footnote", "palette", "outdir", "ramp"):
+    for k in ("name", "eyebrow", "tagline", "subline", "footnote", "palette", "outdir",
+              "ramp", "style"):
         v = getattr(args, k)
         if v is not None:
             cfg[k] = v
@@ -350,12 +391,16 @@ def main() -> None:
         if not ramp:
             p.error(f"unknown palette {cfg['palette']!r}; choices: {', '.join(PALETTES)}")
 
+    style = str(cfg.get("style")) if cfg.get("style") is not None else "tower"
+    if style not in STYLES:
+        p.error(f"unknown style {style!r}; choices: {', '.join(STYLES)}")
+
     outdir = cfg["outdir"]
     os.makedirs(outdir, exist_ok=True)
     outputs = {
-        "banner.svg": build("banner", "dark", cfg, ramp),
-        "banner-light.svg": build("banner", "light", cfg, ramp),
-        "social-preview.svg": build("social", "dark", cfg, ramp),
+        "banner.svg": build("banner", "dark", cfg, ramp, style),
+        "banner-light.svg": build("banner", "light", cfg, ramp, style),
+        "social-preview.svg": build("social", "dark", cfg, ramp, style),
     }
     for fname, svg in outputs.items():
         path = os.path.join(outdir, fname)

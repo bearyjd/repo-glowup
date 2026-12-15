@@ -11,6 +11,7 @@ GEN="$SCRIPT_DIR/gen_branding.py"
 RASTERIZE="$SCRIPT_DIR/rasterize.sh"
 
 PALETTES=(ocean ember violet forest slate crimson)
+STYLES=(tower centered)
 
 CAN_RASTERIZE=0
 if command -v rsvg-convert >/dev/null 2>&1 || command -v google-chrome >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1; then
@@ -126,6 +127,12 @@ for palette in "${PALETTES[@]}"; do
         --subline "npm i selfcheck" --footnote "a . b . c"
 done
 
+for style in "${STYLES[@]}"; do
+    run_case "style-$style" --name "selfcheck-$style" --style "$style" \
+        --eyebrow "SELFCHECK" --tagline "self-check tagline" \
+        --subline "npm i selfcheck" --footnote "a . b . c"
+done
+
 LONG="$(printf 'x%.0s' $(seq 1 300))"
 run_case hostile --name "Q\"uo'te & <b> café 🚀 $LONG" \
     --eyebrow "E\"&<>$LONG" --tagline 'The "fast" thing & more' \
@@ -133,7 +140,7 @@ run_case hostile --name "Q\"uo'te & <b> café 🚀 $LONG" \
 run_case short-hex-ramp --name ramp-check --ramp "#111,#222,#333,#444,#555,#666"
 
 CFG="$WORKDIR/branding.json"
-printf '%s' '{"name": 42, "tagline": "from \"config\"", "subline": 7, "palette": "violet", "ramp": ["#111", "#222", "#333", "#444", "#555", "#666"]}' > "$CFG"
+printf '%s' '{"name": 42, "tagline": "from \"config\"", "subline": 7, "palette": "violet", "style": "centered", "ramp": ["#111", "#222", "#333", "#444", "#555", "#666"]}' > "$CFG"
 run_case config --config "$CFG"
 
 exit "$OVERALL_STATUS"

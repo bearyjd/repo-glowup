@@ -113,16 +113,17 @@ no automated signal after a skill edit besides a human re-running the dry run.
 
 Ordered the same way as the top-5: cheap/no-new-deps first, genuine differentiators next.
 
-1. **Multiple card layout templates** (`--style`) — competitors differentiate mainly on
-   visual variety (several layouts), not palette count. `gen_branding.py`'s SVG build is
-   already parameterized per-palette; add layout variants (e.g. centered-logo,
-   left-aligned text) behind a flag, keeping the same text-box width across styles so
-   SKILL.md's tagline/subline character limits (derived from `social_text_limits()`)
-   stay valid for every style. Dropped a stat-strip variant from this item: it needs
-   item 2 (live stats), and a static SVG/PNG baked into the repo goes stale the moment
-   star/fork counts change — the README's shields.io badges already cover that live.
-   Low effort, stdlib-only, testable the same way as palettes (golden snapshots per
-   style × palette).
+1. **Multiple card layout templates** (`--style`) — ✅ DONE (2026-12-13, v0.3.0):
+   `--style tower` (default, unchanged) / `--style centered` (tower above, text
+   centered below). Both share the same text-fit budget so SKILL.md's tagline/subline
+   character limits (`social_text_limits()`) stay valid for either style. Covered by 3
+   golden-snapshot cases (basic, long-name, CJK/emoji) plus `selfcheck.sh`'s
+   `style-tower`/`style-centered` runs — not a full style × palette matrix, and
+   `left-aligned text` from the original plan was dropped as a separate style once
+   `centered` covered the differentiation goal with less surface area to maintain.
+   Dropped a stat-strip variant from this item entirely: it needs item 2 (live stats),
+   and a static SVG/PNG baked into the repo goes stale the moment star/fork counts
+   change — the README's shields.io badges already cover that live.
 2. **Live repo stats on banner/card** (stars, forks, latest release tag) via
    `gh repo view --json stargazerCount,forkCount` / `gh release list`. Every major
    alternative (Socialify, snapt, octocanvas) shows this; `repo-glowup` currently

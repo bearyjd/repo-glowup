@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="日本語リポジトリ 🚀 — 絵文字とCJKの幅テスト 🎉">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#0E1426"/><stop offset="0.55" stop-color="#0A0E1C"/><stop offset="1" stop-color="#070910"/></linearGradient>
+    <radialGradient id="glowA" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#20B886" stop-opacity="0.42"/><stop offset="1" stop-color="#20B886" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#A3E635" stop-opacity="0.5"/><stop offset="1" stop-color="#A3E635" stop-opacity="0"/></radialGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#9BDFC9" opacity="0.05"/></pattern>
+  </defs>
+  <clipPath id="r"><rect width="1280" height="340" rx="24"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="1280" height="340" fill="url(#bg)"/>
+    <rect width="1280" height="340" fill="url(#dots)"/>
+    <circle cx="640" cy="-60" r="306" fill="url(#glowA)"/>
+    <circle cx="640" cy="14" r="153" fill="url(#glowB)"/>
+    <polygon points="604,90 640,106 640,114 604,98" fill="#0E3B33"/>
+    <polygon points="676,90 640,106 640,114 676,98" fill="#0A2924"/>
+    <polygon points="640,74 676,90 640,106 604,90" fill="#395E58"/>
+    <polygon points="604,78 640,94 640,102 604,86" fill="#115E4D"/>
+    <polygon points="676,78 640,94 640,102 676,86" fill="#0C4236"/>
+    <polygon points="640,62 676,78 640,94 604,78" fill="#3C7B6D"/>
+    <polygon points="604,66 640,82 640,90 604,74" fill="#178F6B"/>
+    <polygon points="676,66 640,82 640,90 676,74" fill="#10644B"/>
+    <polygon points="640,50 676,66 640,82 604,66" fill="#41A386"/>
+    <polygon points="604,54 640,70 640,78 604,62" fill="#20B886"/>
+    <polygon points="676,54 640,70 640,78 676,62" fill="#16815E"/>
+    <polygon points="640,38 676,54 640,70 604,54" fill="#48C59C"/>
+    <polygon points="604,42 640,58 640,66 604,50" fill="#3FD49E"/>
+    <polygon points="676,42 640,58 640,66 676,50" fill="#2C946F"/>
+    <polygon points="640,26 676,42 640,58 604,42" fill="#62DCAF"/>
+    <polygon points="604,30 640,46 640,54 604,38" fill="#A3E635"/>
+    <polygon points="676,30 640,46 640,54 676,38" fill="#72A125"/>
+    <polygon points="640,14 676,30 640,46 604,30" fill="#B4EA59"/>
+    <polygon points="640,14 676,30 640,46 604,30" fill="none" stroke="#C3EF7C" stroke-width="2" opacity="0.9"/>
+  <text x="640" y="170" text-anchor="middle" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="20" letter-spacing="5" fill="#79D4B6">テスト · EMOJI</text>
+  <text x="640" y="244" text-anchor="middle" font-family="Cantarell, 'Segoe UI', 'Noto Sans', sans-serif" font-weight="800" font-size="78" fill="#F4F7FF">日本語リポジトリ 🚀</text>
+  <text x="640" y="288" text-anchor="middle" font-family="Cantarell, 'Segoe UI', 'Noto Sans', sans-serif" font-size="27" fill="#AEB9D6">絵文字とCJKの幅テスト 🎉</text>
+  <text x="640" y="324" text-anchor="middle" font-family="'Fira Code', 'DejaVu Sans Mono', ui-monospace, monospace" font-size="22" fill="#6E7A9C">pipx install 日本語</text>
+  </g>
+</svg>
