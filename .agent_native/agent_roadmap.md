@@ -132,24 +132,24 @@ Ordered the same way as the top-5: cheap/no-new-deps first, genuine differentiat
    of this idea is just adding `github/stars/OWNER/REPO` and `github/forks/OWNER/REPO`
    badge rows there (shields.io badges refresh themselves). Small docs-only change —
    see item 2 in the docs PR, not a `gen_branding.py`/`gh` feature.
-3. **Batch/org mode** — run across every repo in an org with one shared convention, in
-   one invocation. This is the actual structural differentiator: a standalone web tool
-   has no local git context and no `gh` CLI, so it can't do this at all. Higher effort
-   (needs a loop + per-repo dry-run summary before any writes), but it's the feature
-   that justifies "agent skill" over "web generator" rather than chasing visual parity.
-4. **Persisted glowup state in the target repo** (2026-12-14: merged former items 4 and
-   5 — they were one design, not two). The idea: store the last-applied
-   `branding.json` (and palette/style/emphasis choices) in the target repo so a re-run
-   can diff against it and skip re-asking settled questions. **This reverses a
-   deliberate 0.2.0 decision**: the 0.2.0 changelog entry says "`branding.json` is
-   written to a temp dir," and this repo's own `.gitignore` excludes `branding.json` —
-   i.e. the project currently treats glowup config as deliberately *not* persisted into
-   the repo it's run against. Needs the user's call before any implementation: do they
-   want glowup to commit its own state file into repos it's run on, or keep every run
-   stateless (today's behavior) and accept the re-ask cost? Step 2's human-gated
-   wording confirmation (see Structural boundaries below) would need to still fire on
-   first run or a stale stored answer either way — this must stay opt-in, never a
-   silent bypass.
+3. **Batch/org mode** — **scoped 2026-12-14, next up for implementation** (not yet
+   built). Decision: the full batch loop, not a dry-run-only survey. Run across every
+   repo in an org in one invocation, auto-applying one shared palette/style convention
+   (no per-repo step-2 wording prompt — use each repo's description/topics as drafted,
+   skip the "what should the card emphasize" ask, since that can't scale to N repos
+   without N interruptions). Step 7's social-preview upload stays manual per repo (a
+   genuine structural boundary, not something this item removes) — batch mode should
+   end by listing every repo that still needs a human to upload its card, not pretend
+   that step is batched too. This is the real structural differentiator: a standalone
+   web tool has no local git context and no `gh` CLI, so it can't do this at all —
+   higher effort than item 1 (needs a loop, per-repo error isolation so one bad repo
+   doesn't abort the batch, and a dry-run summary before any writes), but it's the
+   feature that justifies "agent skill" over "web generator."
+4. ~~Persisted glowup state in the target repo~~ (formerly items 4+5) — **dropped,
+   2026-12-14**: user confirmed keeping every run stateless, per the deliberate 0.2.0
+   decision (branding.json written to a temp dir, excluded by this repo's own
+   `.gitignore`). Re-running the skill re-asks settled questions; that's the accepted
+   cost of not persisting glowup-specific state into repos it's run against.
 6. ~~GitHub Action to refresh the social-preview card on release~~ — **dropped**: there
    is no REST or GraphQL mutation for the social-preview image (GraphQL's
    `openGraphImageUrl` is read-only; the upload is a Settings-page-only action). This
