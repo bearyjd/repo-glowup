@@ -26,7 +26,8 @@ repository a polished, intentional GitHub presence — adapted to its stack:
 
 The motif is an isometric stack of "layers" in a palette ramp with a bright crown —
 generic enough for any project, evocative for layered systems (container images, build
-pipelines, package stacks).
+pipelines, package stacks). Two layout styles: `tower` (default, tower beside the text)
+and `centered` (tower above, text centered below).
 
 ## Install (Claude Code)
 
@@ -59,7 +60,7 @@ The skill checks for these on startup and degrades gracefully when something is 
 
 ```bash
 python3 skills/repo-glowup/scripts/gen_branding.py \
-  --name my-project --palette forest \
+  --name my-project --palette forest --style tower \
   --eyebrow "RUST · CLI" \
   --tagline "A blazing-fast thing that does the thing" \
   --subline "cargo install my-project" \
